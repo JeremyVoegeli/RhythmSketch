@@ -5,22 +5,36 @@
 
 int main(){
     
-    Measure m;
-    m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 16), Sticking::none, NoteType::rest));
-    m.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
-    m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
-    m.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
-    m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
-    m.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    Measure m1;
+    m1.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 16), Sticking::none, NoteType::rest));
+    m1.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    m1.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
+    m1.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
+    m1.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m1.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+
+    Measure m2;
+    m2.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::note));
+    m2.addNote(Note(Fraction(1, 16), Sticking::L, NoteType::note));
+    m2.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
+    m2.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
+    m2.addNote(Note(Fraction(1, 4), Sticking::R, NoteType::note));
 
     Pattern p;
-    p.addMeasure(m);
-    std::cout << render(p) << std::endl;
+    p.addMeasure(m1);
+    p.addMeasure(m2);
+    std::cout << renderPattern(p) << std::endl;
 
     return 0;
 }

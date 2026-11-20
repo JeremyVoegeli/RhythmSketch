@@ -24,13 +24,13 @@ int main(){
         //add R note
         else if (c == 82 || c == 114){
             m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-            std::cout << render(p) << std::endl;
+            std::cout << renderPattern(p) << std::endl;
         }
 
         //add L note
         else if (c == 76 || c == 108){
             m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
-            std::cout << render(p) << std::endl;
+            std::cout << renderPattern(p) << std::endl;
         }
     }
 }

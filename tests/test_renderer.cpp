@@ -7,7 +7,7 @@ TEST (TestRenderer, TestWholeNoteRender){
     m.addNote(Note(Fraction(1, 1), Sticking::R, NoteType::note));
     p.addMeasure(m);
 
-    ASSERT_EQ(render(p), "| ((R)) |");
+    ASSERT_EQ(renderPattern(p), "| ((R)) |");
 }
 
 TEST (TestRenderer, TestHalfNoteRender){
@@ -17,7 +17,7 @@ TEST (TestRenderer, TestHalfNoteRender){
     m.addNote(Note(Fraction(1, 2), Sticking::L, NoteType::note));
     p.addMeasure(m);
 
-    ASSERT_EQ(render(p), "| (R)(L) |");
+    ASSERT_EQ(renderPattern(p), "| (R)(L) |");
 }
 
 TEST (TestRenderer, TestQuarterNoteRender){
@@ -29,7 +29,7 @@ TEST (TestRenderer, TestQuarterNoteRender){
     m.addNote(Note(Fraction(1, 4), Sticking::L, NoteType::note));
     p.addMeasure(m);
 
-    ASSERT_EQ(render(p), "| RLRL |");
+    ASSERT_EQ(renderPattern(p), "| RLRL |");
 }
 
 TEST (TestRenderer, TestEightNoteRender){
@@ -45,5 +45,5 @@ TEST (TestRenderer, TestEightNoteRender){
     m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
     p.addMeasure(m);
 
-    ASSERT_EQ(render(p), "| [RLRRLRLL] |");
+    ASSERT_EQ(renderPattern(p), "| [RLRRLRLL] |");
 }
