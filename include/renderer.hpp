@@ -4,6 +4,4 @@
 #include <string>
 #include <cmath>
 
-std::string renderPattern(Pattern p);
-
-std::string renderMeasure(Measure m);
+std::string render(Pattern p);
