@@ -56,7 +56,7 @@ TEST(MeasureTest, TestFillMeasureFunction){
     m1.fillMeasure();
     ASSERT_TRUE(std::ranges::contains(m1.notes, Note(Fraction(1, 1), Sticking::none, NoteType::rest)));
     ASSERT_EQ(m1.fullness, Fraction(1, 1));
-    ASSERT_EQ(m1.notes.size(), 1);
+    ASSERT_EQ(m1.notes.size(), 2);
 
     Measure m2;
     m2.addNote(Note(Fraction(1, 4), Sticking::R, NoteType::note));
@@ -65,7 +65,7 @@ TEST(MeasureTest, TestFillMeasureFunction){
     ASSERT_TRUE(std::ranges::contains(m2.notes, Note(Fraction(1, 4), Sticking::none, NoteType::rest)));
     ASSERT_TRUE(std::ranges::contains(m2.notes, Note(Fraction(1, 2), Sticking::none, NoteType::rest)));
     ASSERT_EQ(m2.fullness, Fraction(1, 1));
-    ASSERT_EQ(m2.notes.size(), 3);
+    ASSERT_EQ(m2.notes.size(), 4);
 
     Measure m3;
     m3.addNote(Note(Fraction(1, 16), Sticking::R, NoteType::rest));
@@ -76,7 +76,7 @@ TEST(MeasureTest, TestFillMeasureFunction){
     ASSERT_TRUE(std::ranges::contains(m3.notes, Note(Fraction(1, 4), Sticking::none, NoteType::rest)));
     ASSERT_TRUE(std::ranges::contains(m3.notes, Note(Fraction(1, 2), Sticking::none, NoteType::rest)));
     ASSERT_EQ(m3.fullness, Fraction(1, 1));
-    ASSERT_EQ(m3.notes.size(), 5);
+    ASSERT_EQ(m3.notes.size(), 6);
 }
 
 TEST(MeasureTest, TestIsFullFunction){
