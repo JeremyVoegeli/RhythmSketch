@@ -13,7 +13,7 @@ std::string renderPattern(Pattern p){
 
 std::string renderMeasure(Measure m){
     std::string output = "| ";
-    int curDepth = 0;
+    int curDepth = 0; //0 represents quarter notes
 
     //iterates through every note in the current measure
     for(const auto& note : m.notes){
