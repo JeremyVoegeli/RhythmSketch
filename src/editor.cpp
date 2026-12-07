@@ -23,6 +23,12 @@ int main(){
             std::cout << renderMeasure(m) << "\r" << std::endl;
         }
 
+        //space (note with no sticking attached)
+        else if (c == 32){
+            m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::note));
+            std::cout << renderMeasure(m) << "\r" << std::endl;
+        }
+
         if (c == 'q' || c == 17 || m.isFull()){
             disableRawMode();
             break;
