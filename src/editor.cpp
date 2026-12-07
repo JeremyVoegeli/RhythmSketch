@@ -14,19 +14,19 @@ int main(){
         //add R note
         if (c == 82 || c == 114){
             m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-            std::cout << renderMeasure(m) << "\r" << std::endl;
+            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
         //add L note
         else if (c == 76 || c == 108){
             m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
-            std::cout << renderMeasure(m) << "\r" << std::endl;
+            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
         //space (note with no sticking attached)
         else if (c == 32){
             m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::note));
-            std::cout << renderMeasure(m) << "\r" << std::endl;
+            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
         if (c == 'q' || c == 17 || m.isFull()){
@@ -37,7 +37,7 @@ int main(){
 
     Pattern p;
     p.addMeasure(m);
-    std::cout << "Final Pattern: " << renderPattern(p) << std::endl;
+    std::cout << "\r\033[2k" << renderPattern(p) << std::endl;
 
     return 0;
 }
