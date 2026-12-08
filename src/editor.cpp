@@ -24,6 +24,12 @@ int main(){
             std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
+        //add double stop (B)
+        else if (c == 66 || c == 98){
+            m.addNote(Note(Fraction(1, 8), Sticking::B, NoteType::note));
+            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
+        }
+
         //space (note with no sticking attached)
         else if (c == 32){
             m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::note));
