@@ -13,6 +13,7 @@ add_library(main_lib
     src/measure.cpp
     src/pattern.cpp
     src/renderer.cpp
+    src/editor_utils.cpp
 )
 
 target_include_directories(main_lib PUBLIC include/)
