@@ -6,6 +6,7 @@
 enum class Sticking {
     R,
     L,
+    B,
     none
 };
 
@@ -16,6 +17,9 @@ constexpr std::string sticking_to_string(Sticking s){
             break;
         case Sticking::L:
             return "L";
+            break;
+        case Sticking::B:
+            return "B";
             break;
         case Sticking::none:
             return "/";
@@ -30,6 +34,9 @@ inline std::ostream& operator<<(std::ostream& os, const Sticking& s){
             break;
         case Sticking::L:
             os << "L";
+            break;
+        case Sticking::B:
+            os << "B";
             break;
         case Sticking::none:
             os << " ";
