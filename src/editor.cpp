@@ -3,10 +3,11 @@
 #include "renderer.hpp"
 
 int main(){
-    enableRawMode();
+    AlternateScreen screen;
 
     Measure m;
 
+    std::cout << "\033[2J\033[3J\033[H" << std::flush; //clears the terminal screen
     std::cout << "Raw mode active. (q or CMD + Q to quit.)\r\n";
 
     char c;
@@ -30,7 +31,6 @@ int main(){
         }
 
         if (c == 'q' || c == 17 || m.isFull()){
-            disableRawMode();
             break;
         }
     }
