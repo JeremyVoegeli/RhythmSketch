@@ -8,7 +8,7 @@ int main(){
     Measure m;
 
     std::cout << "\033[2J\033[3J\033[H" << std::flush; //clears the terminal screen
-    std::cout << "Raw mode active. (q or CMD + Q to quit.)\r\n";
+    std::cout << "Rhythm Sketcher active. (q to quit.)\r\n";
 
     char c;
     while (read(STDIN_FILENO, &c, 1) == 1){
