@@ -30,9 +30,9 @@ int main(){
             std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
-        //space (note with no sticking attached)
+        //space (rest)
         else if (c == 32){
-            m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::note));
+            m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::rest));
             std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
