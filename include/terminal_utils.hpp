@@ -21,16 +21,24 @@ void enableRawMode(){
     tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw); //apply raw config settings
 }
 
+void hideCursor(){
+    std::cout << "\033[?25L" << std::flush;
+}
+
+void showCursor(){
+    std::cout << "\033[?25h" << std::flush;
+}
+
 struct AlternateScreen {
     AlternateScreen(){
-        //enters an alternate buffer and hides the cursor
-        std::cout << "\033[?1049h\033[?25l" << std::flush;
+        //enters an alternate buffer
+        std::cout << "\033[?1049h" << std::flush;
         enableRawMode();
     }
 
     ~AlternateScreen(){
-        //shows the cursor and exits the alternate buffer
-        std::cout << "\033[?25h\033[?1049l" << std::flush;
+        //exits the alternate buffer
+        std::cout << "\033[?1049l" << std::flush;
         disableRawMode();
     }
 };

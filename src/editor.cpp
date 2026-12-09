@@ -7,7 +7,8 @@ int main(){
     AlternateScreen screen;
 
     std::cout << "\033[2J\033[3J\033[H" << std::flush; //clears the terminal screen
-    std::cout << "Rhythm Sketcher active. (q to quit.)\r\n";
+    std::cout << "---------- RHYTHM SKETCHER ----------\r\n";
+    std::cout << "Options:\r\n";
 
     Pattern p;
     runSketcher(p);
