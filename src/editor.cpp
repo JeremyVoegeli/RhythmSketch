@@ -1,17 +1,24 @@
 #include <iostream>
-#include "terminal_utils.hpp"
-#include "renderer.hpp"
 #include "editor_utils.hpp"
 
 int main(){
-    AlternateScreen screen;
+    std::cout << "---------- RHYTHM SKETCHER ----------\n\n";
+    std::cout << "Options:\n";
+    std::cout << "1 - Sketcher\n";
+    std::cout << "2 - Quit\n";
 
-    std::cout << "\033[2J\033[3J\033[H" << std::flush; //clears the terminal screen
-    std::cout << "---------- RHYTHM SKETCHER ----------\r\n";
-    std::cout << "Options:\r\n";
+    char i;
+    while(read(STDIN_FILENO, &i, 1) == 1){
+        if (i == '1'){
+            Pattern p;
+            std::cout << std::flush;
+            runSketcher(p);
+        }
 
-    Pattern p;
-    runSketcher(p);
+        else if (i == '2'){
+            break;
+        }
+    }
 
     return 0;
 }

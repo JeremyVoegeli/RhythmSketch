@@ -1,6 +1,8 @@
 #include "editor_utils.hpp"
 
 void runSketcher(Pattern p){
+    AlternateScreen screen;
+    std::cout << "\033[2J\033[3J\033[H" << std::flush; //clears the terminal screen
     std::cout << "Rhythm Sketcher active. (q to quit.)\r\n";
 
     Measure m;
@@ -37,5 +39,5 @@ void runSketcher(Pattern p){
     }
 
     p.addMeasure(m);
-    std::cout << "\r\033[2k" << renderPattern(p) << std::endl;
+    std::cout << "\r\033[2k" << renderPattern(p) << "\r" <<std::endl;
 }
