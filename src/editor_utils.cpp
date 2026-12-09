@@ -2,7 +2,7 @@
 
 void runSketcher(Pattern p){
     std::cout << "Rhythm Sketcher active. (q to quit.)\r\n";
-    
+
     Measure m;
     
     char c;
@@ -31,7 +31,7 @@ void runSketcher(Pattern p){
             std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
         }
 
-        if (c == 'q' || c == 17 || m.isFull()){
+        if (c == 'q' || m.isFull()){
             break;
         }
     }
