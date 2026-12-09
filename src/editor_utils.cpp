@@ -1,6 +1,8 @@
 #include "editor_utils.hpp"
 
 void runSketcher(Pattern p){
+    std::cout << "Rhythm Sketcher active. (q to quit.)\r\n";
+    
     Measure m;
     
     char c;
