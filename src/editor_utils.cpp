@@ -10,37 +10,51 @@ void runSketcher(Pattern p){
     
     char c;
     while (read(STDIN_FILENO, &c, 1) == 1){
-        //add R note
-        if (c == 82 || c == 114){
-            m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
-            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
+
+        try{
+            //add R note
+            if (c == 82 || c == 114){
+                m.addNote(Note(Fraction(1, 8), Sticking::R, NoteType::note));
+                std::cout << "\r\033[2K" << renderMeasure(m) << std::flush;
+            }
+
+            //add L note
+            else if (c == 76 || c == 108){
+                m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
+                std::cout << "\r\033[2K" << renderMeasure(m) << std::flush;
+            }
+
+            //add double stop (B)
+            else if (c == 66 || c == 98){
+                m.addNote(Note(Fraction(1, 8), Sticking::B, NoteType::note));
+                std::cout << "\r\033[2K" << renderMeasure(m) << std::flush;
+            }
+
+            //space (rest)
+            else if (c == 32){
+                m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::rest));
+                std::cout << "\r\033[2K" << renderMeasure(m) << std::flush;
+            }
+
+            //remove most recent note on backspace
+            else if (c == '\x7f'){
+                m.removeNote();
+                std::cout << "\r\033[2K" << std::flush;
+                std::cout << renderMeasure(m) << std::flush;
+            }
+
+            if (c == 'q'){
+                break;
+            }
         }
 
-        //add L note
-        else if (c == 76 || c == 108){
-            m.addNote(Note(Fraction(1, 8), Sticking::L, NoteType::note));
-            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
-        }
-
-        //add double stop (B)
-        else if (c == 66 || c == 98){
-            m.addNote(Note(Fraction(1, 8), Sticking::B, NoteType::note));
-            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
-        }
-
-        //space (rest)
-        else if (c == 32){
-            m.addNote(Note(Fraction(1, 8), Sticking::none, NoteType::rest));
-            std::cout << "\r\033[2k" << renderMeasure(m) << std::flush;
-        }
-
-        if (c == 'q' || m.isFull()){
-            break;
+        catch(const std::logic_error& e){
+            continue;
         }
     }
 
     p.addMeasure(m);
-    std::cout << "\r\033[2k" << renderPattern(p) << "\r" <<std::endl;
+    std::cout << "\r\033[2K" << renderPattern(p) << "\r" <<std::endl;
 }
 
 void prepareForNextChoice(){
