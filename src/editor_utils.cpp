@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "editor_utils.hpp"
 
 void runSketcher(Pattern p){
@@ -40,4 +41,13 @@ void runSketcher(Pattern p){
 
     p.addMeasure(m);
     std::cout << "\r\033[2k" << renderPattern(p) << "\r" <<std::endl;
+}
+
+void prepareForNextChoice(){
+    std::cout << "What would you like to do? -> " << std::flush;
+}
+
+//converts a std::string var to lowercase *IN PLACE*
+void stringToLower(std::string s){
+    std::transform(s.begin(), s.end(), s.begin(),[](unsigned char c) { return std::tolower(c); });
 }
