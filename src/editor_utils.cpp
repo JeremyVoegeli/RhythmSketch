@@ -44,10 +44,19 @@ void runSketcher(Pattern p){
 }
 
 void prepareForNextChoice(){
+    printOptions();
     std::cout << "What would you like to do? -> " << std::flush;
 }
 
 //converts a std::string var to lowercase *IN PLACE*
 void stringToLower(std::string s){
     std::transform(s.begin(), s.end(), s.begin(),[](unsigned char c) { return std::tolower(c); });
+}
+
+//prints the options for the user to the terminal
+void printOptions(){
+    std::cout << "Options:\n";
+    std::cout << "- Sketch\n";
+    std::cout << "- Quit\n";
+    std::cout << std::endl;
 }

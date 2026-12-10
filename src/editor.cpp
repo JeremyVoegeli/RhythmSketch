@@ -5,10 +5,6 @@
 
 int main(){
     std::cout << "---------- RHYTHM SKETCHER ----------\n\n";
-    std::cout << "Options:\n";
-    std::cout << "- Sketch\n";
-    std::cout << "- Quit\n";
-    std::cout << std::endl;
 
     prepareForNextChoice();
 
