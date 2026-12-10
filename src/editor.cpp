@@ -20,7 +20,7 @@ int main(){
             prepareForNextChoice();
         }
 
-        else if (choice == "quit"){
+        else if (choice == "quit" || choice || "exit"){
             break;
         }
 
